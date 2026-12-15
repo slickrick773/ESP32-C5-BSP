@@ -14,6 +14,15 @@ evidence and claim tags.
   receiver attached it was found on the first probe. No failed read cycles or
   touch reads. [Details](docs/GPS.md#with-no-receiver-attached).
 
+### Repository
+- **The content scan runs on every push and pull request.** The scan the
+  release check runs on a package (home-folder paths, email addresses, whole
+  device addresses, GPS positions, attribution lines) is now its own script,
+  `tools/release/scan_content.sh`, and a workflow runs it over a clean export
+  of each push and pull request, so a problem is caught when it is written and
+  not at release time. It refuses any whole device address, made-up ones
+  included, so the doctor's tests now join theirs from pieces.
+
 ## [0.7.0] — 2026-11-27
 
 The camera on the 3.5-inch board, the board doctor as a web page, a GPS driver

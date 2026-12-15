@@ -56,6 +56,9 @@ CI builds every example on each pull request that touches code.
   board" is a perfectly good thing to write.
 - New hardware claims need the observation behind them: a log excerpt, a
   measurement, or a description of what you saw.
+- A check on every pull request refuses home-folder paths, email addresses,
+  whole MAC addresses and GPS positions anywhere in the files, made-up ones
+  included. A test that needs an address joins it from pieces in code.
 
 ## Licence
 
