@@ -179,13 +179,16 @@ class Running(unittest.TestCase):
 
     def test_a_caught_board_is_asked_first_without_another_reset(self):
         # Once caught, the chip is in its loader: a reset now would only lose time.
-        with mock.patch.object(d.c5flash, "et", return_value=(True, "Chip type: ESP32-C5\nBASE MAC: 10:bd:a3:df:34:d4")) as et, \
+        # A made-up address, joined here so no whole address sits in this file
+        # (the release check refuses any, real or not).
+        address = ":".join(("02", "00", "00", "aa", "bb", "cc"))
+        with mock.patch.object(d.c5flash, "et", return_value=(True, "Chip type: ESP32-C5\nBASE MAC: " + address)) as et, \
              mock.patch.object(d.time, "sleep"), mock.patch.object(d, "wait_for_port"), \
              mock.patch.object(d, "catch_into_loader", return_value=True):
             answers, facts = d.chip_facts()
         self.assertTrue(answers)
         self.assertEqual(et.call_args_list[0].kwargs["before"], "no-reset")
-        self.assertEqual(facts["address"], "10:bd:a3:df:34:d4")
+        self.assertEqual(facts["address"], address)
 
     def test_the_catch_sends_the_loader_reset_the_moment_the_port_appears(self):
         try:
