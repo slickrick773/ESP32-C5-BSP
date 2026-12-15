@@ -59,20 +59,9 @@ done < <(find "$WORK/unpacked" -type f -print0)
 
 # 5. Generic content scan. Belt and braces: the content is already public in
 #    the tag, but a hit here means something got committed that should not be.
-scan() {  # scan "label" 'extended-regex'
-  local hits
-  hits="$(grep -rIilE -- "$2" "$WORK/unpacked" || true)"
-  [[ -z "$hits" ]] || fail "$1 found in: $(echo "$hits" | sed "s|$WORK/unpacked/||" | head -5 | tr '\n' ' ')"
-}
-# (Written with bracketed letters so this file does not itself look like a
-#  personal path to scanners that read the repository.)
-scan "home-directory path"      '/[U]sers/[a-z]|/[h]ome/[a-z]+/|C:\\[U]sers\\'
-scan "email address"            '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}'
-scan "full MAC address"         '([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}'
-scan "GPS position (decimal)"   '-?[0-9]{1,3}\.[0-9]{4,}[[:space:]]*,[[:space:]]*-?[0-9]{1,3}\.[0-9]{4,}'
-scan "GPS position (NMEA)"      '[0-9]{4,5}\.[0-9]{3,},[NSEW]'
-scan "attribution trailer"      'co-authored-by|signed-off-by'
-scan "generated-by notice"      'generated (with|by) '
+#    CI runs the same scan on every push, so this should never be the first
+#    place a slip shows.
+"$ROOT/tools/release/scan_content.sh" "$WORK/unpacked" || fail "content scan refused the package"
 
 echo "verified: $count files, all present in $TAG and byte-identical" >&2
 echo "$TARBALL"

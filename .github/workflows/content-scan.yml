@@ -1,0 +1,27 @@
+name: Content scan
+
+# Runs the release check's content scan over every tracked file of every pushed
+# commit and pull request. A whole board address, a position, a personal path,
+# an email address or an attribution notice turns this red the day it is
+# committed, not at the next release. No path filter on purpose: a slip in the
+# docs counts as much as one in the code.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # A clean export, so only what git tracks at this commit is looked at.
+      - name: Scan a clean export of this commit
+        run: |
+          work="$(mktemp -d)"
+          git archive HEAD | tar -x -C "$work"
+          tools/release/scan_content.sh "$work"
