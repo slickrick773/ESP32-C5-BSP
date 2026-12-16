@@ -28,6 +28,11 @@ namespace I2cBus {
 
 // Remember the bus pins/clock, open the bus once, and create the lock. Call
 // once in setup() before any driver touches the bus. Idempotent.
+//
+// The first call also frees a bus left stuck by the last reset: a slave cut off
+// mid-read holds SDA low, and nothing on the bus answers until it is clocked
+// out. If SCL is high and SDA low, SCL is pulsed up to 27 times and a stop is
+// sent before the bus is opened. A healthy bus is read, never driven.
 void begin(int sda, int scl, uint32_t hz);
 
 // Re-open the bus (Wire.end + Wire.begin on the remembered pins). Call once at

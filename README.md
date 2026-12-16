@@ -200,7 +200,8 @@ See [all examples](examples/README.md), including the
 src/
   chip/     C5 chip-level, reusable across any C5 board
             esp32c5_i2c_bus   shared-bus discipline: reopen, non-blocking lock,
-                              timeout guard, 9-clock recovery
+                              timeout guard, 9-clock recovery, stuck bus
+                              freed at start-up
             esp32c5_tasks     single-core-aware task pinning + chip info
             esp32c5_spi       deterministic SPI2 peripheral reset
   board/    board-specific drivers; two hardware-proven boards

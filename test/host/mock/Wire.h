@@ -15,6 +15,7 @@ extern uint8_t g_wireEndTransStatus;   // value endTransmission() returns (0 = A
 
 // Call counters (defined in mock.cpp).
 extern int g_wireBeginCount;   // Wire.begin()
+extern int g_sclWritesAtWireBegin; // SCL writes seen when Wire.begin() was last called
 extern int g_wireEndCount;     // Wire.end()
 extern int g_wireWriteCount;   // Wire.write()
 

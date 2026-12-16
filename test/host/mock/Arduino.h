@@ -17,6 +17,7 @@ enum SdaMode { SDA_STUCK_LOW = 0, SDA_HIGH = 1, SDA_RELEASE_AFTER = 2 };
 extern int      g_sdaMode;                // one of SdaMode
 extern int      g_sdaReleaseAtSclWrites;  // SDA_RELEASE_AFTER: HIGH once SCL writes >= this
 extern int      g_sclWriteCount;          // incremented on each digitalWrite(SCL)
+extern bool     g_sclStuckLow;            // digitalRead(SCL) returns LOW
 extern int      g_sdaPin;                 // pin treated as SDA (default 27)
 extern int      g_sclPin;                 // pin treated as SCL (default 26)
 extern uint32_t g_millis;

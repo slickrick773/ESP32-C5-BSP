@@ -15,7 +15,40 @@ static uint32_t s_hz  = 100000;
 static bool     s_up  = false;
 static SemaphoreHandle_t s_mux = nullptr;
 
+// Pulse SCL (open drain, never driven high) until SDA reads high, `most` times at
+// most. Both pins must already be inputs. Leaves SCL released.
+static void clockUntilReleased(int sda, int scl, int most) {
+    digitalWrite(scl, HIGH);   // level first, so taking the pin over is not a clock
+    pinMode(scl, OUTPUT_OPEN_DRAIN);
+    for (int i = 0; i < most && digitalRead(sda) == LOW; i++) {
+        digitalWrite(scl, LOW);  delayMicroseconds(5);
+        digitalWrite(scl, HIGH); delayMicroseconds(5);
+    }
+}
+
+// A chip reset that cuts a read short leaves the slave still driving SDA low,
+// waiting for the clocks of the byte it was sending. It keeps its power, so it
+// stays that way across further resets. Clock high with data low is that state:
+// clock the byte out, then send a stop. A healthy bus is only looked at.
+static void freeAtStart(int sda, int scl) {
+    pinMode(sda, INPUT_PULLUP);
+    pinMode(scl, INPUT_PULLUP);
+    delayMicroseconds(50);
+    if (digitalRead(sda) == HIGH || digitalRead(scl) == LOW) return;
+
+    clockUntilReleased(sda, scl, 27);   // up to three bytes
+    if (digitalRead(sda) == HIGH) {     // stop: SDA low, then released, SCL high
+        digitalWrite(sda, HIGH);        // level first, as above
+        pinMode(sda, OUTPUT_OPEN_DRAIN);
+        digitalWrite(sda, LOW);  delayMicroseconds(5);
+        digitalWrite(sda, HIGH); delayMicroseconds(5);
+    }
+    pinMode(sda, INPUT_PULLUP);
+    pinMode(scl, INPUT_PULLUP);
+}
+
 void begin(int sda, int scl, uint32_t hz) {
+    if (!s_up) freeAtStart(sda, scl);   // only before the controller owns the pins
     s_sda = sda; s_scl = scl; s_hz = hz;
     if (!s_mux) s_mux = xSemaphoreCreateMutex();
     Wire.begin(sda, scl, hz);
@@ -37,11 +70,7 @@ bool recover() {
     if (digitalRead(s_sda) == HIGH) { reopen(); return true; }
 
     // Pulse SCL up to 9 times so a mid-byte slave can finish and release SDA.
-    pinMode(s_scl, OUTPUT_OPEN_DRAIN);
-    for (int i = 0; i < 9 && digitalRead(s_sda) == LOW; i++) {
-        digitalWrite(s_scl, LOW);  delayMicroseconds(5);
-        digitalWrite(s_scl, HIGH); delayMicroseconds(5);
-    }
+    clockUntilReleased(s_sda, s_scl, 9);
     // Honest result: sample SDA now, BEFORE reopening the controller, and return
     // exactly that -- SDA observed released (high). If a slave is still holding it
     // low the pulses did not free it, and we say so rather than claim a recovery

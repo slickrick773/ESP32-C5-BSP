@@ -640,6 +640,29 @@ keep the bus from wedging:
 - **Re-open once per transaction, never between steps (GPS).** Same re-open
   quirk; do it once before the transaction and never mid-cycle.
 
+**A reset in the middle of a read can leave the bus stuck.** The chip that was
+answering keeps its power through an ESP32-C5 reset, so it goes on holding SDA
+low, waiting for the rest of its clocks, across further resets. Nothing on the
+bus answers then, the I/O expander included, so the screen never starts. In
+separate ESP-IDF firmware on a 3.5-inch board that read touch 40 times a second,
+25 of 60 resets came up this way on 2026-11-21. The first `I2cBus::begin()` now
+looks for SCL high with SDA low, pulses SCL up to 27 times and sends a stop before
+it opens the bus.
+
+[HW-VERIFIED 2026-12-16, one 3.5-inch board, resets sent over USB, bench builds of
+this BSP.] "Stuck" means SDA read low with SCL high before the bus was opened.
+
+| BSP | Touch read | Resets | Stuck | Stuck and `begin()` failed |
+|---|---|---|---|---|
+| before the fix | every 25 ms | 60 | 0 | 0 |
+| before the fix | every 2 ms | 120 | 35 | 34 |
+| with the fix | every 2 ms | 120 | 3 | 0 |
+| with the fix | cut short on purpose before each reset | 100 | 6 | 0 |
+
+All 9 stuck starts with the fix recovered. Why the bus stuck less often in the
+third run than in the second is not known; the fix acts only after a reset. At an
+ordinary touch rate the fault is rare. Not tried on the 2.8-inch board.
+
 The BSP puts all three behind one chip-level core (`src/chip/esp32c5_i2c_bus`):
 `reopen()` (the one re-open), a `TimeoutGuard` (save/restore Wire's timeout), a
 non-blocking `lock()` so an owner can skip a frame instead of stalling behind a

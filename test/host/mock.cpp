@@ -12,6 +12,7 @@ int g_failures = 0;
 int      g_sdaMode              = SDA_HIGH;
 int      g_sdaReleaseAtSclWrites = 0;
 int      g_sclWriteCount        = 0;
+bool     g_sclStuckLow          = false;
 int      g_sdaPin               = 27;
 int      g_sclPin               = 26;
 uint32_t g_millis               = 0;
@@ -29,6 +30,7 @@ int digitalRead(int pin) {
             case SDA_RELEASE_AFTER: return (g_sclWriteCount >= g_sdaReleaseAtSclWrites) ? HIGH : LOW;
         }
     }
+    if (pin == g_sclPin && g_sclStuckLow) return LOW;
     return HIGH;
 }
 
@@ -49,10 +51,11 @@ int     g_wireReadLen        = 0;
 int     g_wireReadPos        = 0;
 uint8_t g_wireEndTransStatus = 0;
 int     g_wireBeginCount     = 0;
+int     g_sclWritesAtWireBegin = 0;
 int     g_wireEndCount       = 0;
 int     g_wireWriteCount     = 0;
 
-void     MockWire::begin(int, int, uint32_t) { g_wireBeginCount++; }
+void     MockWire::begin(int, int, uint32_t) { g_wireBeginCount++; g_sclWritesAtWireBegin = g_sclWriteCount; }
 void     MockWire::begin(int, int)           { g_wireBeginCount++; }
 void     MockWire::begin()                   { g_wireBeginCount++; }
 void     MockWire::end()                     { g_wireEndCount++; }
