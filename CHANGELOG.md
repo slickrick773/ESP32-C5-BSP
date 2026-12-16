@@ -29,6 +29,9 @@ evidence and claim tags.
   both boards and the camera settings table) were marked Apache-2.0, but the
   licence was not in the repository or the package. The README lists them, and
   the package's licence field names both licences. No code changed.
+- **New letters in `touch_audio` and `touch_redraw`**, drawn for this project. The
+  earlier ones came from Em3ritus's umbravox, which is GPL-3.0, and were
+  included here without credit by mistake. Built only; not yet seen on a board.
 
 ### Verified
 - **The quiet GPS driver on a 2.8-inch board** (2026-11-27): with no receiver,

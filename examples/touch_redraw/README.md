@@ -11,6 +11,9 @@ viewport, and the latest drag offset is applied after each frame.
 The example includes a strip renderer, bitmap font, touch gesture handling, and
 a TFT_eSPI display adapter. It paints changed regions after the first frame.
 
+The letters were redrawn on 2026-12-16. That build has not been run on a board;
+the checks below are of earlier images.
+
 ## Board check before adding the list
 
 On 2026-11-07, the Waveshare C5 3.5 application write at `0x10000` verified.

@@ -1,5 +1,5 @@
 #include "sample_ui/core.h"
-#include "font5x7.h"
+#include "sample_ui/letters.h"
 #include <algorithm>
 #include <cstdint>
 #include <cmath>
@@ -120,7 +120,7 @@ void Painter::text(Rect box, const char* label, uint16_t color, int scale) {
     for (int i=0; i<count; ++i) {
         const char ch = truncated && i >= std::max(0,count-3) ? '.' : label[i];
         for (int row=0; row<7; ++row) for (int col=0; col<5; ++col)
-            if (Font::row(ch,row) & (1 << (4-col)))
+            if (letterDots(ch,row) & (1 << (4-col)))
                 fill(intersect({x+i*6*scale+col*scale,y+row*scale,scale,scale},box),color);
     }
 }

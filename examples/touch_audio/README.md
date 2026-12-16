@@ -2,7 +2,8 @@
 
 **Hardware-tested on November 10, 2026.** The owner heard a clean tone while
 scrolling the list, the list kept moving during the tone, and the screen
-looked normal.
+looked normal. The letters were redrawn on 2026-12-16, and that build has not
+been run on a board yet.
 
 A Waveshare ESP32-C5-Touch-LCD-3.5 sample that combines the display, touch,
 speaker and microphone. Build with `pio run -d examples/touch_audio`.
