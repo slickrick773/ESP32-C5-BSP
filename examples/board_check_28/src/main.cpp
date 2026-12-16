@@ -135,10 +135,23 @@ static void checkAudio() {
     report("speaker to microphone", ok ? Result::Pass : Result::Fail, detail);
 }
 
+// A good card can miss its first start-up after a reset. Try three times, so it
+// is not reported as missing.
+static bool mountCard() {
+    for (int attempt = 1; attempt <= 3; ++attempt) {
+        if (attempt > 1) delay(300);
+        if (SD.begin(B::SD_CS, SPI, 4000000)) {
+            if (attempt > 1) Serial.printf(TAG " microSD mounted on try %d\n", attempt);
+            return true;
+        }
+    }
+    return false;
+}
+
 static void checkSd() {
     char detail[96];
     SPI.begin(B::LCD_SCLK, B::LCD_MISO, B::LCD_MOSI);
-    if (!SD.begin(B::SD_CS, SPI, 4000000)) {
+    if (!mountCard()) {
         report("microSD", Result::Skip, "no card mounted");
         return;
     }

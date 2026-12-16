@@ -4,7 +4,8 @@ Build with `pio run -d examples/sd_35`. For verified ROM-loader flashing, see
 [c5flash](../../tools/c5flash/README.md). Monitor USB serial at 115200. Flash
 only to the Waveshare ESP32-C5-Touch-LCD-3.5, with a FAT-formatted card fitted.
 
-The test mounts the card, prints its type and size, writes a 47-byte file
+The test mounts the card (up to three tries, since a good card can miss its
+first start-up after a reset), prints its type and size, writes a 47-byte file
 `/bsp_sd_test.txt`, reads it back, compares it, deletes it, and prints `PASS`
 or `FAIL`. Nothing else on the card is touched. No display is rendered and the
 backlight stays off.
@@ -42,7 +43,8 @@ The example stays at 4 MHz. On December 16, 2026 a bench build (not this
 example) wrote and read back 8 MB at each of five settings up to 25 MHz (24 MHz
 given), with the display idle and redrawing, without an error: one board, one
 29.7 GB card. To go faster, change `kSpiHz`.
-[Speeds and limits](../../docs/BOARD-WS-C5-35.md#microsd).
+Separate ESP-IDF firmware also ran a card at a true 20 MHz with Wi-Fi hopping,
+without an error. [Speeds and limits](../../docs/BOARD-WS-C5-35.md#microsd).
 
 ## Limits
 

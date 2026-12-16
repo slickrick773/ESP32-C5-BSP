@@ -46,7 +46,7 @@ this board.
 | temperature/humidity | Identity and checksums are valid and the values are plausible |
 | audio codec | The ES8311 identifies and configures |
 | speaker to microphone | A quiet 1 kHz tone is played and heard on the board's own microphone |
-| microSD | Mount, write, read back, delete; SKIP if no card mounts |
+| microSD | Mount (up to three tries), write, read back, delete; SKIP if no card mounts |
 | GPS module | Whether an LC76G answers at `0x50`; SKIP if none |
 
 The display has no PASS or FAIL line because it cannot be read back: look at

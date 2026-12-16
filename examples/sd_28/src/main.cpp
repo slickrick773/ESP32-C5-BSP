@@ -18,6 +18,19 @@ static const char kPayload[] = "ESP32-C5-BSP sd_28 write/read check 0123456789\n
 // characterised here.
 static constexpr uint32_t kSpiHz = 4000000;
 
+// A good card can miss its first start-up after a reset, so try three times
+// before calling it a failure.
+static bool mountCard() {
+    for (int attempt = 1; attempt <= 3; ++attempt) {
+        if (attempt > 1) delay(300);
+        if (SD.begin(WsC5_28::SD_CS, SPI, kSpiHz)) {
+            if (attempt > 1) Serial.printf("[sd_28] mounted on try %d\n", attempt);
+            return true;
+        }
+    }
+    return false;
+}
+
 static const char* typeName(uint8_t t) {
     switch (t) {
         case CARD_MMC:  return "MMC";
@@ -58,7 +71,7 @@ void setup() {
         return;
     }
     SPI.begin(WsC5_28::LCD_SCLK, WsC5_28::LCD_MISO, WsC5_28::LCD_MOSI);
-    if (!SD.begin(WsC5_28::SD_CS, SPI, kSpiHz)) {
+    if (!mountCard()) {
         Serial.println("[sd_28] mount FAILED (no card, unformatted card, or wiring)");
         return;
     }

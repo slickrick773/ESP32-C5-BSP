@@ -17,6 +17,19 @@ static const char kPayload[] = "ESP32-C5-BSP sd_35 write/read check 0123456789\n
 // 4 MHz is this example's tested clock. Up to 24 MHz passed in a bench build: see the README.
 static constexpr uint32_t kSpiHz = 4000000;
 
+// A good card can miss its first start-up after a reset, so try three times
+// before calling it a failure.
+static bool mountCard() {
+    for (int attempt = 1; attempt <= 3; ++attempt) {
+        if (attempt > 1) delay(300);
+        if (SD.begin(WsC5_35::SD_CS, SPI, kSpiHz)) {
+            if (attempt > 1) Serial.printf("[sd_35] mounted on try %d\n", attempt);
+            return true;
+        }
+    }
+    return false;
+}
+
 static const char* typeName(uint8_t t) {
     switch (t) {
         case CARD_MMC:  return "MMC";
@@ -57,7 +70,7 @@ void setup() {
         return;
     }
     SPI.begin(WsC5_35::LCD_SCLK, WsC5_35::LCD_MISO, WsC5_35::LCD_MOSI);
-    if (!SD.begin(WsC5_35::SD_CS, SPI, kSpiHz)) {
+    if (!mountCard()) {
         Serial.println("[sd_35] mount FAILED (no card, unformatted card, or wiring)");
         return;
     }

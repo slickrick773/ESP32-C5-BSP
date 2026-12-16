@@ -7,7 +7,8 @@ Build with `pio run -d examples/sd_28`. For verified ROM-loader flashing, see
 [c5flash](../../tools/c5flash/README.md). Monitor USB serial at 115200. Flash
 only to the Waveshare ESP32-C5-Touch-LCD-2.8, with a FAT-formatted card fitted.
 
-The test mounts the card, prints its type and size, writes
+The test mounts the card (up to three tries, since a good card can miss its
+first start-up after a reset), prints its type and size, writes
 `/bsp_sd_test.txt`, reads it back, compares it, deletes it, and prints `PASS`
 or `FAIL`. Nothing else on the card is touched. No display is rendered.
 
