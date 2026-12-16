@@ -14,7 +14,7 @@
       "maintainer": true
     }
   ],
-  "license": "MIT AND Apache-2.0",
+  "license": "MIT AND Apache-2.0 AND BSD-2-Clause",
   "frameworks": "arduino",
   "platforms": "espressif32",
   "headers": "ESP32C5_BSP.h",
@@ -39,7 +39,8 @@
       "CHANGELOG.md",
       "CONTRIBUTING.md",
       "LICENSE",
-      "LICENSE-APACHE-2.0"
+      "LICENSE-APACHE-2.0",
+      "LICENSE-TFT_eSPI"
     ],
     "exclude": [
       "examples/*/.pio",

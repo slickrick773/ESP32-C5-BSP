@@ -277,5 +277,8 @@ Apache License 2.0 instead, because they adapt Espressif's code. See
 | `src/board/ws_c5_28/ws_c5_28_audio.cpp`, `.h` | the same |
 | `src/board/ws_c5_35/ws_c5_35_camera_regs.h` | Espressif's BF3901 settings table, as changed by Waveshare for this board |
 
+Eight 3.5-inch display examples carry RockBase IoT's ESP32-C5 files for TFT_eSPI, in
+their `tft_c5/` folders. TFT_eSPI's licence is in [LICENSE-TFT_eSPI](LICENSE-TFT_eSPI).
+
 The card examples' three tries, 300 ms apart, follow RocketGod's
 [WardriveESP](https://rocketgod.dev/WardriveESP/); the code is our own.

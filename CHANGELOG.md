@@ -28,7 +28,10 @@ evidence and claim tags.
 - **The Apache-2.0 licence text is included.** Five files (the audio drivers for
   both boards and the camera settings table) were marked Apache-2.0, but the
   licence was not in the repository or the package. The README lists them, and
-  the package's licence field names both licences. No code changed.
+  the package's licence field names it too. No code changed.
+- **TFT_eSPI's licence text is included** for the ESP32-C5 display files in eight
+  examples' `tft_c5/` folders, and the link to RockBase's repository, which has
+  moved, is corrected. No code changed.
 - **New letters in `touch_audio` and `touch_redraw`**, drawn for this project. The
   earlier ones came from Em3ritus's umbravox, which is GPL-3.0, and were
   included here without credit by mistake. Built only; not yet seen on a board.
