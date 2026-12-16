@@ -33,6 +33,11 @@ drives the ST7789 with **Arduino_GFX** (`moononournation/GFX Library for Arduino
 does not compile against this C5 Arduino core). Build with Python 3.10–3.13 (the
 platform refuses 3.14+). Flashed hands-free here with `tools/c5flash`.
 
+**Flash: 32 MB.** The chip on the bench board reports 32 MB, as Waveshare
+states. The examples use a 16 MB layout by choice (`partitions_ota_16mb.csv`,
+two 6 MB app slots): the Arduino board menu offers at most 16 MB for the C5,
+and ESP-IDF 5.5 calls running code from above 16 MB experimental.
+
 ## Pin map (hardware-verified on the real 2.8" board, 2026-10-31)
 
 | Function | Detail | Delta vs 3.5" |
@@ -289,7 +294,9 @@ sensor accuracy and the RTC backup socket are untested on this board.
 
 [sd_28](../examples/sd_28/README.md) passed on 2026-11-10: a 29.6 GB SDHC card
 mounted at 4 MHz (SCLK 6, MOSI 7, MISO 8, CS 23) and a 47-byte file was
-written, read back identical and deleted. The display was idle.
+written, read back identical and deleted. The display was idle. The example now
+tries the card three times at start-up; see the
+[3.5-inch notes](BOARD-WS-C5-35.md#microsd) for why.
 
 ## Display, touch and audio together
 

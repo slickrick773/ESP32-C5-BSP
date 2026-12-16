@@ -51,7 +51,7 @@ wiring; across to the Pancake they are peripheral and wiring.
 | LCD / touch reset / backlight | behind a **CH32V006 I/O expander** (`0x24`) — no `TFT_RST`, no `TFT_BL`, no LEDC | same expander `0x24`, different line assignments (amplifier enable on EXIO3, not EXIO5) | **direct GPIO** |
 | Power / battery | **AXP2101 PMU** (raw I²C, or XPowersLib) | CH32V006 expander ADC voltage estimate; continued battery-only operation verified, accuracy/charging/runtime unverified | **MAX17048** fuel gauge |
 | GPS | **LC76G over I²C** on the shared touch bus (`0x50`/`0x54`/`0x58`) | LC76G planned on SDA 0 / SCL 1 — **`0x58` clashes with CST3530 touch**, resolve first | none |
-| Storage | microSD (CS 9) · **32 MB** flash | microSD (**CS 23**) | — |
+| Storage | microSD (CS 9) · **32 MB** flash | microSD (**CS 23**) · **32 MB** flash | — |
 | RGB LED | **unusable** — "NeoPixel" on **GPIO27 is SDA** (black-panel-on-reset trap; Marauder #1665) | GPIO27 is not the bus here; nothing defined on it | usable RGB |
 | Touch INT gate | **GPIO3** — gating reads on INT kills phantom/offset taps | **GPIO5** (set as input; CST3530 INT mode not yet characterised) | board-dependent |
 | Onboard extras | ES8311 codec (`0x18`), RTC (`0x51`), IMU (`0x6B`) on the shared bus | ES8311 `0x18`, RTC `0x51`, IMU `0x6B`, sensor `0x70` observed by bus scan | — |

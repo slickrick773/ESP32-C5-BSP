@@ -1,9 +1,10 @@
-# Two-slot OTA partition table for the 16 MB ESP32-C5.
+# Two-slot OTA partition table, 16 MB. The Waveshare C5 boards have 32 MB of
+# flash; this table uses the first 16 MB by choice.
 #
 # nvs and otadata keep the standard offsets/sizes (0x9000/0x5000 and
 # 0xe000/0x2000) so saved settings survive a table change. App slots are 6 MB
 # each against a ~1.5 MB image -- the C5 build links large (Arduino core 3 /
-# IDF 5.5) and the 16 MB part has the room.
+# IDF 5.5) and 16 MB has the room.
 #
 #   0x009000   20 KB  nvs
 #   0x00E000    8 KB  otadata     which slot the bootloader should run

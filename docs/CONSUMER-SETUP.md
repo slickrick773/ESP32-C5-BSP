@@ -90,6 +90,7 @@ The complete, buildable program (and the display one) is preserved under
    board_build.partitions = partitions_ota_16mb.csv
    lib_deps = ESP32-C5-BSP=git+file:///abs/path/to/ws-c5-bsp#<commit-or-tag>
    ```
+   The boards have 32 MB of flash; this table uses the first 16 MB by choice.
 4. Add `src/main.cpp` — the complete program is
    [consumer-check/non-display/src/main.cpp](consumer-check/non-display/src/main.cpp)
    (includes the drivers above and calls `WsC5_35::begin()`, `Gps::begin()`,

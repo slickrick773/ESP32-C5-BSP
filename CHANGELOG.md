@@ -7,6 +7,25 @@ evidence and claim tags.
 
 ## [Unreleased]
 
+### Fixed
+- **A touch bus left stuck by a reset is freed at start-up.** A reset that cuts an
+  I2C read short can leave a chip holding SDA low; then nothing on the bus
+  answers and the screen stays dark. The first `I2cBus::begin()`, which both
+  boards' `begin()` calls, now clocks it free. A healthy bus is not driven. On one
+  3.5-inch board with touch read almost constantly, 34 of 120 resets failed to
+  start the board before the fix; with it, none of 220 did, 9 of which began
+  with the bus stuck. Not tried on the 2.8-inch board.
+  [Details](docs/HARDWARE-FINDINGS.md#shared-ic-bus-discipline).
+
+### Changed
+- **The card examples and the board check try the microSD card three times**,
+  300 ms apart, before reporting it missing (`sd_35`, `sd_28`, `board_check_35`,
+  `board_check_28`). Separate firmware on a 3.5-inch board saw a good card fail
+  to start once in 185 resets. Built only; not yet run on a board.
+- **Flash size stated for both boards.** The 3.5 and 2.8 have 32 MB. The
+  partition table's comments called it a 16 MB part; the table itself is
+  unchanged and uses the first 16 MB by choice.
+
 ### Verified
 - **The quiet GPS driver on a 2.8-inch board** (2026-11-27): with no receiver,
   no I2C error lines in 66 s and one probe every 10 s; a receiver connected
@@ -18,6 +37,9 @@ evidence and claim tags.
   redrawing, without an error; about 2 MB/s at 24 MHz against 0.45 MB/s at
   4 MHz. One board, one card.
   [Speeds and limits](docs/BOARD-WS-C5-35.md#microsd).
+- **A true 20 MHz card clock with Wi-Fi running, 3.5-inch board** (2026-12-16):
+  48 MB without an error, in separate ESP-IDF firmware with its own card driver,
+  not this BSP's Arduino examples. One board, one card.
 
 ### Repository
 - **The content scan runs on every push and pull request.** The scan the

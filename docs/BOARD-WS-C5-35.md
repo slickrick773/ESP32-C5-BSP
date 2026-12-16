@@ -17,6 +17,11 @@ is no separate USB-UART bridge. If the board won't auto-enter download mode:
 The build uses the `pioarduino` platform fork (the stock `espressif32` platform
 does not carry the C5). Each example's `platformio.ini` pins it.
 
+**Flash: 32 MB.** The chip on the bench board reports 32 MB, as Waveshare
+states. The examples use a 16 MB layout by choice (`partitions_ota_16mb.csv`,
+two 6 MB app slots): the Arduino board menu offers at most 16 MB for the C5,
+and ESP-IDF 5.5 calls running code from above 16 MB experimental.
+
 ## Pin map (hardware-verified)
 
 | Function | Detail |
@@ -249,9 +254,21 @@ with the display idle, 5 MB with a strip of the screen sent before every piece
 
 Speeds are those with the display redrawing; idle was within 2 %. "Clock given"
 is what the Arduino core (3.3.12) reports for the request: it rounds down, so a
-true 20 MHz was not tested. The `SD` library caps the clock at 25 MHz. Other
-cards, long runs, a running radio, and card and display used from two tasks at
-once were not part of this test.
+true 20 MHz was not part of this test. The `SD` library caps the clock at
+25 MHz. Other cards, long runs, a running radio, and card and display used from
+two tasks at once were not part of it either.
+
+**A true 20 MHz, and Wi-Fi running (December 16, 2026; another 3.5-inch board,
+one 29.7 GB card).** This was separate ESP-IDF 5.5.5 firmware with ESP-IDF's own
+card driver, not this BSP or the Arduino `SD` library. It wrote and read back
+8 MB at 10, 16 and 20 MHz while the screen redrew, first with Wi-Fi off and then
+with Wi-Fi hopping channels: 48 MB, no failed or wrong transfer. 20 MHz was only
+slightly faster than 16 MHz.
+
+**A missed start-up.** On that board and driver the card failed to start once in
+185 resets and was missing until the next one. The card examples and the board
+check therefore try three times, 300 ms apart. The retry has not yet been seen
+to rescue a real failure.
 
 ## Real-time clock
 
