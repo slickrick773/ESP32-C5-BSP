@@ -267,4 +267,15 @@ BOOT**.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+The BSP's own code is MIT. See [LICENSE](LICENSE). These five files are under the
+Apache License 2.0 instead, because they adapt Espressif's code. See
+[LICENSE-APACHE-2.0](LICENSE-APACHE-2.0).
+
+| Files | From |
+|---|---|
+| `src/board/ws_c5_35/ws_c5_35_audio.cpp`, `.h` | the ES8311 start-up in Espressif's esp_codec_dev (`es8311.c`) |
+| `src/board/ws_c5_28/ws_c5_28_audio.cpp`, `.h` | the same |
+| `src/board/ws_c5_35/ws_c5_35_camera_regs.h` | Espressif's BF3901 settings table, as changed by Waveshare for this board |
+
+The card examples' three tries, 300 ms apart, follow RocketGod's
+[WardriveESP](https://rocketgod.dev/WardriveESP/); the code is our own.

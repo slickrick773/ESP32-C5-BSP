@@ -25,6 +25,10 @@ evidence and claim tags.
 - **Flash size stated for both boards.** The 3.5 and 2.8 have 32 MB. The
   partition table's comments called it a 16 MB part; the table itself is
   unchanged and uses the first 16 MB by choice.
+- **The Apache-2.0 licence text is included.** Five files (the audio drivers for
+  both boards and the camera settings table) were marked Apache-2.0, but the
+  licence was not in the repository or the package. The README lists them, and
+  the package's licence field names both licences. No code changed.
 
 ### Verified
 - **The quiet GPS driver on a 2.8-inch board** (2026-11-27): with no receiver,

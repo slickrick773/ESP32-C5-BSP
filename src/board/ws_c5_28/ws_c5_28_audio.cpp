@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2023 Espressif Systems (Shanghai) CO LTD
 // SPDX-License-Identifier: Apache-2.0
 // ES8311 sequence adapted from porkchop-ws-c5/PorkChop_CYD/es8311.h
 // (Apache-2.0), itself ported from Espressif esp_codec_dev es8311.c.
