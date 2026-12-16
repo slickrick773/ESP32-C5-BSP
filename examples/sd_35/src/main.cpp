@@ -14,7 +14,7 @@
 
 static const char* kPath = "/bsp_sd_test.txt";
 static const char kPayload[] = "ESP32-C5-BSP sd_35 write/read check 0123456789\n";
-// 4 MHz mounted and passed on hardware; faster clocks are not characterised here.
+// 4 MHz is this example's tested clock. Up to 24 MHz passed in a bench build: see the README.
 static constexpr uint32_t kSpiHz = 4000000;
 
 static const char* typeName(uint8_t t) {

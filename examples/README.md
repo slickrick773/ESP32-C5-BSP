@@ -104,8 +104,8 @@ on 3.14+.
   three of three runs and reported FAIL when the speaker was silenced.
 - **[sd_35](sd_35/README.md)** — Phase 9. 3.5-inch microSD test. Mounts the card, writes
   a small file, reads it back, compares and deletes it. Passed on November 10,
-  2026 with one 29.8 GB card at 4 MHz. A bench build also used the card without
-  error while the display was redrawing.
+  2026 with one 29.8 GB card at 4 MHz. Bench builds also used the card without
+  error while the display was redrawing, at up to 24 MHz on a second card.
 - **[onboard_35](onboard_35/README.md)** — Phase 8. 3.5-inch clock, IMU,
   temperature/humidity and BOOT button readout over serial. On November 10,
   2026 the clock counted, the IMU read 1.00 g at rest and followed three poses,

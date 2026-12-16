@@ -19,7 +19,7 @@ On November 10, 2026 a 3.5-inch board with a 29.8 GB SDHC card reported:
 [sd_35] result: PASS
 ```
 
-That is one card, one board, at a 4 MHz SPI clock.
+That is one card, one board, at the example's 4 MHz SPI clock.
 
 ## Wiring and startup
 
@@ -36,8 +36,16 @@ All 12 files matched. The owner reported the screen looked normal afterwards.
 With TFT_eSPI, pass `tft.getSPIinstance()` to `SD.begin()` so both devices
 use one SPI object.
 
+## Faster clocks
+
+The example stays at 4 MHz. On December 16, 2026 a bench build (not this
+example) wrote and read back 8 MB at each of five settings up to 25 MHz (24 MHz
+given), with the display idle and redrawing, without an error: one board, one
+29.7 GB card. To go faster, change `kSpiHz`.
+[Speeds and limits](../../docs/BOARD-WS-C5-35.md#microsd).
+
 ## Limits
 
-Clocks above 4 MHz, other card types and sizes, large files, and hot
+Clocks above 24 MHz, other card types and sizes, large files, and hot
 insertion are unverified in this BSP. Card and display traffic were
 interleaved from one task; use from two tasks at once is untested.

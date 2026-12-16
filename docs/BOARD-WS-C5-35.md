@@ -230,9 +230,28 @@ GPIO 9. [sd_35](../examples/sd_35/README.md) passed on November 10, 2026:
 a 29.8 GB SDHC card mounted at 4 MHz and a 47-byte file was written, read back
 identical, and deleted. A bench build then used the card through the display
 library's SPI object while the display redrew: 12 files of 4 KB written
-between 480 display strips all read back identical. Higher clocks and other
-cards are unverified. There is no BSP SD driver; the example uses the Arduino
-`SD` library with the BSP's pins and shared-SPI startup.
+between 480 display strips all read back identical. There is no BSP SD driver;
+the example uses the Arduino `SD` library with the BSP's pins and shared-SPI
+startup.
+
+**Clock speed (bench build, December 16, 2026; one board, one 29.7 GB SDHC
+card).** At each setting 8 MB was written in 16 KB pieces and read back: 3 MB
+with the display idle, 5 MB with a strip of the screen sent before every piece
+(display clock set to 60 MHz). The last megabyte was then read again at 4 MHz.
+
+| Clock asked for | Clock given | Write | Read | Failed, refused or wrong |
+|---|---|---|---|---|
+| 4 MHz | 4 MHz | 458 KB/s | 453 KB/s | 0 |
+| 10 MHz | 9.6 MHz | 1,010 KB/s | 981 KB/s | 0 |
+| 16 MHz | 16 MHz | 1,543 KB/s | 1,473 KB/s | 0 |
+| 20 MHz | 16 MHz | 1,538 KB/s | 1,469 KB/s | 0 |
+| 25 MHz | 24 MHz | 2,082 KB/s | 1,959 KB/s | 0 |
+
+Speeds are those with the display redrawing; idle was within 2 %. "Clock given"
+is what the Arduino core (3.3.12) reports for the request: it rounds down, so a
+true 20 MHz was not tested. The `SD` library caps the clock at 25 MHz. Other
+cards, long runs, a running radio, and card and display used from two tasks at
+once were not part of this test.
 
 ## Real-time clock
 

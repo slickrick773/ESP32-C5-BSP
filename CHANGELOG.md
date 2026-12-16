@@ -13,6 +13,11 @@ evidence and claim tags.
   while running was picked up with no reset; after a power-on from cold with a
   receiver attached it was found on the first probe. No failed read cycles or
   touch reads. [Details](docs/GPS.md#with-no-receiver-attached).
+- **The 3.5-inch board's microSD card above 4 MHz** (2026-12-16): a bench build
+  wrote and read back 40 MB at 4, 9.6, 16 and 24 MHz, with the display idle and
+  redrawing, without an error; about 2 MB/s at 24 MHz against 0.45 MB/s at
+  4 MHz. One board, one card.
+  [Speeds and limits](docs/BOARD-WS-C5-35.md#microsd).
 
 ### Repository
 - **The content scan runs on every push and pull request.** The scan the
