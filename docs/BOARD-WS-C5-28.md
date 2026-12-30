@@ -91,6 +91,11 @@ The CST3530 is read very differently from the 3.5"'s FT6336:
   re-open each read; the CST3530's repeated-START read works *without* it —
   confirmed on the real 2.8" board from this BSP (reads land every ~8 ms with
   effectively zero dropouts).
+- **It may not answer at start-up.** SquachWatch's port to this board saw the chip
+  silent on some starts until a finger landed; starts recorded with this BSP all
+  found it. `Touch::begin()` returning false is therefore not final: each read
+  asks for the address again until the chip answers. That retry is host-tested,
+  not yet seen to wake a sleeping chip on a board.
 - **No sensitivity register.** The CST3530 has none documented, so there is no
   threshold to set (the FT6336 driver sets one).
 - **Tighter `poll()` cadence than the 3.5".** On-board timing showed the CST3530

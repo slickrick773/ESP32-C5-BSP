@@ -26,15 +26,19 @@ struct SampleResult {
 
 // Probe the CST3530 and set GPIO5 (its INT line) as an input. The expander must
 // be up (begin() calls Expander::begin() to be safe). Returns true if the chip
-// ACKed at 0x58. (The CST3530 has no documented sensitivity register, so unlike
-// the FT6336 driver there is no threshold to set.)
+// ACKed at 0x58. False is not final: the chip can be asleep at start-up on an
+// untouched screen, so every later read asks for it again. (The CST3530 has no
+// documented sensitivity register, so unlike the FT6336 driver there is no
+// threshold to set.)
 bool begin();
 
-// Was the CST3530 found?
+// Has the CST3530 answered since begin()? Can turn true later, at the first touch.
 bool present();
 
 // One classified sample. Unlike the legacy boolean read(), this distinguishes
 // a confirmed release from a busy/unavailable bus and a malformed I2C read.
+// Until the chip has answered once, each call is a single address-only probe and
+// reports Unavailable; the call that finds the chip also returns its sample.
 SampleResult readSample();
 
 // One raw read. Fills x,y (native-portrait panel coords, x<240 y<320) and

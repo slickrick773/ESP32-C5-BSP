@@ -17,6 +17,7 @@ bash test/host/run.sh      # builds + runs; exits non-zero on any failure
 | `test_bus_start` | `esp32c5_i2c_bus.cpp` — the first `begin()` | a healthy bus is never driven; SDA held low with SCL high is clocked until released, then sent a stop, all before the bus is opened; it gives up after 27 clocks; both lines low is left alone; a repeat `begin()` never touches the pins. |
 | `test_clients` | `ws_c5_35_battery.cpp` `refresh()`, `ws_c5_35_expander.cpp` `backlight()` | On a failed lock, `refresh()` reads no PMU registers and does not reopen the bus, and `backlight()` writes nothing; both act when the lock is held. |
 | `test_touch` | `ws_c5_35_touch.cpp` `ftRead()`/`parsePoint()`/`read()` | A short (truncated) I²C packet yields **no** coordinate (`read()` returns `false`, outputs untouched); a complete packet parses the correct point. |
+| `test_touch_28` | `ws_c5_28_touch.cpp` `begin()`/`readSample()`/`read()` | Short and out-of-range packets yield no coordinate; contact, release, error and a busy bus are told apart; a chip that misses the start-up probe is asked again at each read, by address only, and the read that finds it returns the touch. |
 
 `test_gps_presence` checks the LC76G presence decision
 (`src/part/lc76g_presence.h`): the first probe decides, an absent receiver is

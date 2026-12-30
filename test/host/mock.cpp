@@ -54,6 +54,7 @@ int     g_wireBeginCount     = 0;
 int     g_sclWritesAtWireBegin = 0;
 int     g_wireEndCount       = 0;
 int     g_wireWriteCount     = 0;
+int     g_wireProbeCount     = 0;
 
 void     MockWire::begin(int, int, uint32_t) { g_wireBeginCount++; g_sclWritesAtWireBegin = g_sclWriteCount; }
 void     MockWire::begin(int, int)           { g_wireBeginCount++; }
@@ -80,6 +81,7 @@ size_t MockWire::write(uint8_t b) {
 }
 size_t   MockWire::write(const uint8_t*, size_t n) { g_wireWriteCount += (int)n; return n; }
 uint8_t MockWire::endTransmission(bool) {
+    if (wireBytes == 0) ++g_wireProbeCount;
     if (wireBytes > 1 && g_wireWritesLen < 256)
         g_wireWrites[g_wireWritesLen++] = {wireAddr, wireReg, wireValue, wireValue2, (uint8_t)wireBytes};
     if (g_wireRegisterMode && wireBytes > 1 && wireReg == g_wireFailReg) return 2;

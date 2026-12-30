@@ -157,6 +157,8 @@ has a definite meaning. Each links to its evidence.
   together with Wi-Fi, audio or the microSD card.
 - 2.8-inch GPS waking after a long idle. The step that would use the touch
   controller's address is skipped; a three-minute run needed no wake.
+- 2.8-inch touch waking after the chip misses the start-up check. The driver
+  keeps asking for it; that is host-tested only.
 - Sensor, IMU and battery-voltage accuracy on either board, and the 2.8-inch
   charging state.
 - The 2.8-inch BOOT button as an input, and a listened-to recording from the

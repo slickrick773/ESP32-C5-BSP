@@ -15,7 +15,8 @@ namespace Touch {
 
 namespace Bus = Esp32C5::I2cBus;
 
-static bool s_present = false;
+static bool s_begun   = false;   // begin() ran: the bus is open and may be asked
+static bool s_present = false;   // the chip has answered since then
 
 // Outcome of decoding one 9-byte packet, kept distinct (as in the umbravox
 // port) so a genuine finger-up (Lift) is told apart from a garbage/short read
@@ -71,6 +72,13 @@ static Decoded sample(uint16_t& nx, uint16_t& ny) {
     return decodePacket(data, nx, ny);
 }
 
+// Address-only: start, address, stop. The Arduino core logs an unanswered data
+// write as an error but not this, so a silent chip leaves the console quiet.
+static bool probe() {
+    Wire.beginTransmission(CST3530_ADDR);
+    return Wire.endTransmission() == 0;
+}
+
 bool present() { return s_present; }
 
 void toLandscape(uint16_t x, uint16_t y, int& sx, int& sy) {
@@ -85,23 +93,37 @@ bool begin() {
 
     pinMode(CST3530_INT_GPIO, INPUT);
 
-    Wire.beginTransmission(CST3530_ADDR);
-    s_present = (Wire.endTransmission() == 0);
-    Serial.printf("[ws-c5-28] CST3530 on I2C 0x58 %s\n", s_present ? "(OK)" : "(not found)");
+    s_present = probe();
+    s_begun = true;
+    Serial.printf("[ws-c5-28] CST3530 on I2C 0x58 %s\n",
+                  s_present ? "(OK)" : "(no answer yet; asked again at each read)");
     return s_present;
 }
 
 SampleResult readSample() {
     SampleResult result = { SampleStatus::Unavailable, 0, 0 };
-    if (!s_present) return result;
+    if (!s_begun) return result;
 
     // Skip this frame rather than stall if another owner (e.g. a GPS cycle)
     // holds the bus -- poll()'s grace bridges the gap so it is not felt.
     if (!Bus::lock(0)) return result;
 
+    // The chip can be asleep at start-up and answer only once a finger lands,
+    // so one missed probe in begin() must not end touch until the next reset.
+    // Ask again until it answers, then read in this same call: that is the touch
+    // that woke it.
+    const bool late = !s_present;
+    if (late && !probe()) {
+        Bus::unlock();
+        return result;
+    }
+    s_present = true;
+
     const Decoded d = sample(result.x, result.y);
 
     Bus::unlock();
+
+    if (late) Serial.printf("[ws-c5-28] CST3530 answered after start-up\n");
 
     if (d == Decoded::Touch) result.status = SampleStatus::Contact;
     else if (d == Decoded::Lift) result.status = SampleStatus::Released;

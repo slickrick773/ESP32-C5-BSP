@@ -18,6 +18,7 @@ extern int g_wireBeginCount;   // Wire.begin()
 extern int g_sclWritesAtWireBegin; // SCL writes seen when Wire.begin() was last called
 extern int g_wireEndCount;     // Wire.end()
 extern int g_wireWriteCount;   // Wire.write()
+extern int g_wireProbeCount;   // endTransmission() with no byte written (address-only)
 
 struct MockWire {
     void     begin(int sda, int scl, uint32_t hz);

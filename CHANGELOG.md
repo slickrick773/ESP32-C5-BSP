@@ -16,6 +16,11 @@ evidence and claim tags.
   start the board before the fix; with it, none of 220 did, 9 of which began
   with the bus stuck. Not tried on the 2.8-inch board.
   [Details](docs/HARDWARE-FINDINGS.md#shared-ic-bus-discipline).
+- **2.8-inch touch no longer stays dead when the chip misses the start-up check.**
+  The CST3530 can be asleep on an untouched screen; `Touch::begin()` asked once
+  and touch then did nothing until a reset. Each read now asks again until the
+  chip answers, and that read also returns the touch. Host-tested and built; not
+  yet run on a board.
 
 ### Changed
 - **The card examples and the board check try the microSD card three times**,
